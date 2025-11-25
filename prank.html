@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Security Notice</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(180deg, #0a0a0a 0%, #1a0000 100%);
+        color: #e74c3c;
+        font-family: "Segoe UI", Arial, sans-serif;
+        text-align: center;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .glitch {
+        font-size: 42px;
+        font-weight: bold;
+        position: relative;
+        letter-spacing: 2px;
+        text-shadow:
+            0 0 5px #ff2d2d,
+            0 0 10px #ff2d2d,
+            0 0 20px #ff2d2d,
+            0 0 30px #ff0000,
+            0 0 40px #ff0000;
+        animation: glitchAnim 0.2s infinite;
+    }
+
+    @keyframes glitchAnim {
+        0% { text-shadow: 2px 2px #ff2d2d, -2px -2px #ff0000; }
+        25% { text-shadow: -2px 2px #ff2d2d, 2px -2px #ff0000; }
+        50% { text-shadow: 2px -2px #ff2d2d, -2px 2px #ff0000; }
+        75% { text-shadow: -2px -2px #ff2d2d, 2px 2px #ff0000; }
+        100% { text-shadow: 2px 2px #ff2d2d, -2px -2px #ff0000; }
+    }
+
+    .info {
+        font-size: 20px;
+        margin-top: 20px;
+        color: #ffbbbb;
+        opacity: 0.95;
+        line-height: 1.6;
+        animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+        0% { color: #ffbbbb; }
+        100% { color: #ff5555; }
+    }
+
+    #prank {
+        display: none;
+        color: #fff;
+        padding: 20px;
+        font-size: 20px;
+        line-height: 1.7;
+        text-align: center;
+    }
+
+    .relax {
+        font-size: 30px;
+        color: #00ff66;
+        margin-bottom: 25px;
+        font-weight: 600;
+    }
+
+    .note {
+        margin-top: 25px;
+        color: #cccccc;
+        font-size: 18px;
+    }
+
+    .signature {
+        margin-top: 28px;
+        font-size: 18px;
+        color: #888;
+        letter-spacing: 1px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Security Warning Screen -->
+<div id="hacked">
+    <div class="glitch">⚠ SECURITY ALERT ⚠</div>
+    <div class="info">Unusual Activity Has Been Detected On Your Device.</div>
+    <div class="info">Your Phone May Be Hacked via This QR Code!</div>
+</div>
+
+<!-- Prank Reveal Screen -->
+<div id="prank">
+    <div class="relax">Relax — This Was Just A Prank! 😄</div>
+    <div>
+        Don’t Worry — Nothing Harmful Happened To Your Phone.<br>
+        But Yes… You Have Been Officially <b>Wi-Fi Pranked</b>! 😎
+    </div>
+
+    <div class="note">
+        Next Time You See Something Offering “Free Wi-Fi”,  
+        Make Sure You Think Twice Before Scanning. 📶😉
+    </div>
+
+    <div class="signature">
+        — PRANK BY AZEEM —
+    </div>
+</div>
+
+<script>
+    setTimeout(() => {
+        document.getElementById("hacked").style.display = "none";
+        document.getElementById("prank").style.display = "block";
+    }, 6000); // Slightly longer suspense
+</script>
+
+</body>
+</html>
